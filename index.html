@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Semilleros de Recreación · Cartilla Interactiva</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="particles"></canvas>
+    <div class="toast" id="toast"></div>
+
+    <!-- ============================= -->
+    <!-- PANTALLA 1: HOME              -->
+    <!-- ============================= -->
+    <section class="screen active" id="screen-home">
+      <div class="bg-orbs">
+        <div class="orb orb1"></div>
+        <div class="orb orb2"></div>
+        <div class="orb orb3"></div>
+      </div>
+      <div class="home-inner">
+        <div class="home-badge">
+          <div class="badge-dot"></div>
+          INDERBU · Bucaramanga · 2026
+        </div>
+        <h1 class="home-title">
+          Semilleros de<br /><em>Recreación</em><br />Adulto Mayor
+        </h1>
+        <p class="home-sub">
+          Cartilla interactiva con 12 juegos para personas mayores de 60 años.
+          Explora, aprende y ¡juega!
+        </p>
+        <div class="lineamientos-row">
+          <div class="lin-chip lc-r">🏃 Bucaramanga Recrea</div>
+          <div class="lin-chip lc-o">🗣️ Expresa · Oral</div>
+          <div class="lin-chip lc-p">💃 Expresa · Corporal</div>
+          <div class="lin-chip lc-y">🎨 Bucaramanga Crea</div>
+        </div>
+        <button class="btn-start" onclick="showScreen('menu')">
+          Comenzar <span class="arrow">→</span>
+        </button>
+      </div>
+      <div class="home-footer">
+        PM.04-F04 · Gestión Recreación y Deporte Sociocomunitario
+      </div>
+    </section>
+
+    <!-- ============================= -->
+    <!-- PANTALLA 2: MENÚ              -->
+    <!-- ============================= -->
+    <section class="screen" id="screen-menu">
+      <div class="menu-top">
+        <button class="btn-back" onclick="showScreen('home')">← Inicio</button>
+        <span class="menu-top-title">Elige un lineamiento</span>
+      </div>
+
+      <div class="menu-body">
+        <div class="lin-card-big lbr" onclick="openLineamiento(0)">
+          <div class="card-ico">🏃</div>
+          <span class="games-count-badge">3 juegos</span>
+          <span class="card-num">Lineamiento 01</span>
+          <h3>Bucaramanga Recrea</h3>
+          <p>
+            Aprendizaje por el juego: cuidado personal, emociones, trabajo
+            colaborativo y hábitos saludables.
+          </p>
+          <span class="card-arrow">Ver juegos →</span>
+        </div>
+        <div class="lin-card-big lbo" onclick="openLineamiento(1)">
+          <div class="card-ico">🗣️</div>
+          <span class="games-count-badge">3 juegos</span>
+          <span class="card-num">Lineamiento 02</span>
+          <h3>Expresa · Oral</h3>
+          <p>
+            Coplas, radio teatro y tertulias ancestrales para fortalecer la
+            comunicación oral y la memoria cultural.
+          </p>
+          <span class="card-arrow">Ver juegos →</span>
+        </div>
+        <div class="lin-card-big lbp" onclick="openLineamiento(2)">
+          <div class="card-ico">💃</div>
+          <span class="games-count-badge">3 juegos</span>
+          <span class="card-num">Lineamiento 03</span>
+          <h3>Expresa · Corporal</h3>
+          <p>
+            El cuerpo como lenguaje: espejo, teatro gestual y orquesta corporal
+            para expresar sin palabras.
+          </p>
+          <span class="card-arrow">Ver juegos →</span>
+        </div>
+        <div class="lin-card-big lby" onclick="openLineamiento(3)">
+          <div class="card-ico">🎨</div>
+          <span class="games-count-badge">3 juegos</span>
+          <span class="card-num">Lineamiento 04</span>
+          <h3>Bucaramanga Crea</h3>
+          <p>
+            Juguetes reciclados, flores de papel y mapas afectivos para conectar
+            con las raíces culturales.
+          </p>
+          <span class="card-arrow">Ver juegos →</span>
+        </div>
+      </div>
+
+      <div class="menu-progress">
+        <div class="progress-label">Progreso general</div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+        <div class="progress-stats">
+          <span class="prog-stat"
+            ><strong id="done-count">0</strong> completados</span
+          >
+          <span class="prog-stat"><strong>12</strong> juegos en total</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= -->
+    <!-- PANTALLA 3: LISTA DE JUEGOS   -->
+    <!-- ============================= -->
+    <section class="screen" id="screen-games">
+      <div class="games-top">
+        <div class="games-top-bar">
+          <button class="btn-back" onclick="showScreen('menu')">
+            ← Lineamientos
+          </button>
+          <span class="lin-badge-top" id="games-lin-badge"></span>
+          <span class="games-top-title" id="games-lin-title"></span>
+        </div>
+      </div>
+      <div class="games-list" id="games-list-container"></div>
+    </section>
+
+    <!-- ============================= -->
+    <!-- PANTALLA 4: DETALLE JUEGO     -->
+    <!-- ============================= -->
+    <section class="screen" id="screen-detail">
+      <div class="detail-hero" id="detail-hero">
+        <div class="detail-hero-inner">
+          <div class="detail-top-bar">
+            <button class="btn-back" id="btn-back-detail">← Juegos</button>
+            <span class="detail-lin-badge" id="detail-lin-badge"></span>
+          </div>
+          <span class="detail-game-icon" id="detail-icon"></span>
+          <h1 class="detail-title" id="detail-title"></h1>
+          <p class="detail-desc" id="detail-desc"></p>
+          <img id="detail-game-img" class="detail-game-img" src="" alt="" />
+        </div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-meta-strip">
+          <div class="meta-item">
+            <div class="mi-label">⏱ Tiempo</div>
+            <div class="mi-val" id="d-time"></div>
+          </div>
+          <div class="meta-item">
+            <div class="mi-label">👥 Grupo</div>
+            <div class="mi-val" id="d-group"></div>
+          </div>
+          <div class="meta-item">
+            <div class="mi-label">📍 Espacio</div>
+            <div class="mi-val" id="d-space"></div>
+          </div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">🎒 Materiales necesarios</div>
+          <div class="materials-grid" id="d-materials"></div>
+        </div>
+        <div class="detail-section">
+          <div class="detail-section-title">📋 Paso a paso</div>
+          <div class="steps-list" id="d-steps"></div>
+        </div>
+        <div class="detail-section">
+          <div class="tip-box" id="d-tip-box">
+            <div class="tip-label" id="d-tip-label">💡 Consejo del monitor</div>
+            <div class="tip-text" id="d-tip"></div>
+          </div>
+        </div>
+        <div class="detail-actions">
+          <button class="btn-done" id="btn-mark-done" onclick="markDone()">
+            <span id="done-icon">✓</span>
+            <span id="done-text">Marcar como completado</span>
+          </button>
+          <button class="btn-next-game" onclick="nextGame()">
+            Siguiente →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= -->
+    <!-- PANTALLA 5: CELEBRACIÓN       -->
+    <!-- ============================= -->
+    <section class="screen" id="screen-celebrate">
+      <div class="celebrate-inner">
+        <span class="celebrate-emoji">🏆</span>
+        <h2 class="celebrate-title">¡Misión<br /><em>Completada!</em></h2>
+        <p class="celebrate-sub">
+          Exploraste los 12 juegos del programa Semilleros de Recreación. ¡El
+          juego nos une y nos hace más vivos!
+        </p>
+        <div class="celebrate-stats">
+          <div class="cel-stat">
+            <div class="big">12</div>
+            <div class="label">Juegos</div>
+          </div>
+          <div class="cel-stat">
+            <div class="big">4</div>
+            <div class="label">Lineamientos</div>
+          </div>
+          <div class="cel-stat">
+            <div class="big">60+</div>
+            <div class="label">Años de vida</div>
+          </div>
+        </div>
+        <button class="btn-restart" onclick="restart()">
+          ↺ Volver al inicio
+        </button>
+      </div>
+    </section>
+
+    <script src="app.js"></script>
+  </body>
+</html>
